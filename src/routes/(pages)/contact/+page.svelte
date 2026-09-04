@@ -1,6 +1,7 @@
 <script lang="ts">
     import { enhance } from "$app/forms";
     import { _ } from "svelte-i18n";
+    import { Mail } from "lucide-svelte";
 
     let { form } = $props();
 
@@ -29,63 +30,74 @@
                 <p class="body">{$_("contact.body")}</p>
             </div>
 
-            <form
-                method="POST"
-                use:enhance={() => {
-                    loading = true;
-                    return async ({ update }) => {
-                        loading = false;
-                        await update();
-                    };
-                }}
-            >
-                {#if form?.error === "send_failed"}
-                    <p class="form-error">{$_("contact.error_body")}</p>
-                {/if}
+            <div class="form-row">
+                <form
+                    method="POST"
+                    use:enhance={() => {
+                        loading = true;
+                        return async ({ update }) => {
+                            loading = false;
+                            await update();
+                        };
+                    }}
+                >
+                    {#if form?.error === "send_failed"}
+                        <p class="form-error">{$_("contact.error_body")}</p>
+                    {/if}
 
-                <div class="fields">
-                    <div class="field">
-                        <label for="name">{$_("contact.name")}</label>
-                        <input
-                            id="name"
-                            name="name"
-                            type="text"
-                            placeholder={$_("contact.name_placeholder")}
-                            required
-                            class:input-error={form?.error === "missing_fields"}
-                        />
+                    <div class="fields">
+                        <div class="field">
+                            <label for="name">{$_("contact.name")}</label>
+                            <input
+                                id="name"
+                                name="name"
+                                type="text"
+                                placeholder={$_("contact.name_placeholder")}
+                                required
+                                class:input-error={form?.error === "missing_fields"}
+                            />
+                        </div>
+
+                        <div class="field">
+                            <label for="email">{$_("contact.email")}</label>
+                            <input
+                                id="email"
+                                name="email"
+                                type="email"
+                                placeholder={$_("contact.email_placeholder")}
+                                required
+                                class:input-error={form?.error === "invalid_email" ||
+                                    form?.error === "missing_fields"}
+                            />
+                        </div>
+
+                        <div class="field">
+                            <label for="message">{$_("contact.message")}</label>
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="6"
+                                placeholder={$_("contact.message_placeholder")}
+                                required
+                                class:input-error={form?.error === "missing_fields"}
+                            ></textarea>
+                        </div>
                     </div>
 
-                    <div class="field">
-                        <label for="email">{$_("contact.email")}</label>
-                        <input
-                            id="email"
-                            name="email"
-                            type="email"
-                            placeholder={$_("contact.email_placeholder")}
-                            required
-                            class:input-error={form?.error === "invalid_email" ||
-                                form?.error === "missing_fields"}
-                        />
-                    </div>
+                    <button type="submit" disabled={loading} class="submit">
+                        {loading ? $_("contact.sending") : $_("contact.submit")}
+                    </button>
+                </form>
 
-                    <div class="field">
-                        <label for="message">{$_("contact.message")}</label>
-                        <textarea
-                            id="message"
-                            name="message"
-                            rows="6"
-                            placeholder={$_("contact.message_placeholder")}
-                            required
-                            class:input-error={form?.error === "missing_fields"}
-                        ></textarea>
-                    </div>
+                <div class="aside">
+                    <Mail size={18} strokeWidth={2} aria-hidden="true" />
+                    <p>
+                        {$_("contact.aside_before")}
+                        <a href="mailto:contact@henga.dev">contact@henga.dev</a>
+                        {$_("contact.aside_after")}
+                    </p>
                 </div>
-
-                <button type="submit" disabled={loading} class="submit">
-                    {loading ? $_("contact.sending") : $_("contact.submit")}
-                </button>
-            </form>
+            </div>
         </div>
     {/if}
 </div>
@@ -99,21 +111,37 @@
         min-height: 60vh;
     }
 
-    .result,
-    .content {
+    .result {
         display: grid;
         gap: 1rem;
         width: 100%;
-        max-width: 44ch;
+        max-width: 56ch;
     }
 
     .content {
+        display: grid;
         gap: 2.5rem;
+        width: 100%;
+        max-width: 58rem;
     }
 
     .header {
         display: grid;
         gap: 1rem;
+        max-width: 56ch;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 16rem;
+        gap: 2.5rem;
+        align-items: start;
+    }
+
+    @media (max-width: 780px) {
+        .form-row {
+            grid-template-columns: 1fr;
+        }
     }
 
     .label {
@@ -208,5 +236,49 @@
     .submit:disabled {
         opacity: 0.5;
         cursor: not-allowed;
+    }
+
+    .aside {
+        display: grid;
+        gap: 0.6rem;
+        align-content: start;
+        padding: 1.1rem 1.2rem;
+        border-radius: 8px;
+        border: 1px solid hsl(var(--clr-stroke));
+        background-color: hsl(var(--clr-light-secondary));
+    }
+
+    .aside :global(svg) {
+        flex-shrink: 0;
+        color: hsl(var(--clr-accent));
+    }
+
+    .aside p {
+        font-size: var(--label);
+        color: hsl(var(--clr-dark-secondary));
+        line-height: 1.6;
+    }
+
+    @media (max-width: 780px) {
+        .aside {
+            grid-template-columns: auto 1fr;
+            align-items: flex-start;
+            gap: 0.65rem;
+        }
+
+        .aside :global(svg) {
+            margin-top: 0.15rem;
+        }
+    }
+
+    .aside a {
+        color: hsl(var(--clr-dark-primary));
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    .aside a:hover {
+        opacity: 0.8;
     }
 </style>

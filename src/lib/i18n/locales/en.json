@@ -111,7 +111,9 @@
     "success_label": "Message sent",
     "success_title": "Got it.",
     "success_body": "Thanks for reaching out. I'll get back to you shortly.",
-    "error_body": "Something went wrong — your message couldn't be sent. Try again or reach out directly."
+    "error_body": "Something went wrong — your message couldn't be sent. Try again or reach out directly.",
+    "aside_before": "Prefer to skip the form? Email me directly at",
+    "aside_after": "— it lands in the same inbox."
   },
   "blog": {
     "title": "Blog",

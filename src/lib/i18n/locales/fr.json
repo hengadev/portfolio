@@ -111,7 +111,9 @@
     "success_label": "Message envoyé",
     "success_title": "Reçu.",
     "success_body": "Merci de m'avoir contacté. Je vous répondrai prochainement.",
-    "error_body": "Une erreur est survenue — votre message n'a pas pu être envoyé. Réessayez ou contactez-moi directement."
+    "error_body": "Une erreur est survenue — votre message n'a pas pu être envoyé. Réessayez ou contactez-moi directement.",
+    "aside_before": "Vous préférez éviter le formulaire ? Écrivez-moi directement à",
+    "aside_after": "— cela arrive au même endroit."
   },
   "blog": {
     "title": "Blog",
