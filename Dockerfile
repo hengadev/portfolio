@@ -3,7 +3,7 @@ WORKDIR /usr/src/app
 
 RUN npm install -g pnpm@10
 
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY .npmrc* ./
 
 FROM base AS prod-deps
