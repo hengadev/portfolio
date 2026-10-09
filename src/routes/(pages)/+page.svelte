@@ -129,9 +129,11 @@
             <h2 class="section__title">{$_('home.about.title')}</h2>
         </div>
         <div class="about__body">
+            <!-- Profile photo hidden for now
             <div class="about__photo" use:reveal>
                 <img src="/profile.jpg" alt="Gary Henry" />
             </div>
+            -->
             <div class="about__content grid" style="--gap: 1.25rem;">
                 <p class="about__bio" use:reveal={{ delay: 0 }}>
                     {$_('home.about.bio1')}
@@ -531,11 +533,12 @@
 
     .about__body {
         display: grid;
-        grid-template-columns: 360px 1fr;
+        /* grid-template-columns: 360px 1fr; (two-column layout for the profile photo) */
         gap: 2.5rem;
         align-items: stretch;
     }
 
+    /* Profile photo hidden for now
     .about__photo {
         width: 360px;
         border-radius: 0.75rem;
@@ -549,6 +552,7 @@
         object-fit: cover;
         display: block;
     }
+    */
 
     .about__bio {
         color: hsl(var(--clr-dark-secondary));
@@ -567,11 +571,13 @@
         .about__body {
             grid-template-columns: 1fr;
         }
+        /* Profile photo hidden for now
         .about__photo {
             width: 140px;
             aspect-ratio: 1;
             justify-self: center;
         }
+        */
     }
 
     /* ── Activity ── */

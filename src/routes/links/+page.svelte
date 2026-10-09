@@ -89,7 +89,9 @@
 
 <div class="links-page container__small">
     <div class="profile" use:reveal>
+        <!-- Profile photo hidden for now
         <img class="avatar" src="/profile.jpg" alt="Gary Henry" />
+        -->
         <h1 class="name">Gary Henry</h1>
         <p class="tagline">{$_("links.tagline")}</p>
         <span class="status-badge">{$_("links.status")}</span>
@@ -227,6 +229,7 @@
         text-align: center;
     }
 
+    /* Profile photo hidden for now
     .avatar {
         width: 128px;
         height: 128px;
@@ -235,6 +238,7 @@
         border: 1px solid hsl(var(--clr-light-fournary));
         margin-bottom: 0.75rem;
     }
+    */
 
     .name {
         font-size: 1.5rem;
