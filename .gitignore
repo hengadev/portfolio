@@ -23,3 +23,7 @@ vite.config.ts.timestamp-*
 md_files/*
 
 *note.md
+
+# Local planning docs
+docs/issues/
+docs/prd/
