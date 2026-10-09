@@ -18,18 +18,23 @@ export const actions: Actions = {
             return fail(400, { error: "invalid_email" as const });
         }
 
-        const resend = new Resend(env.RESEND_API_KEY);
+        try {
+            const resend = new Resend(env.RESEND_API_KEY);
 
-        const { error } = await resend.emails.send({
-            from: env.RESEND_FROM_EMAIL ?? "onboarding@resend.dev",
-            to: "contact@henga.dev",
-            replyTo: email,
-            subject: `Portfolio contact — ${name}`,
-            text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
-        });
+            const { error } = await resend.emails.send({
+                from: env.RESEND_FROM_EMAIL ?? "onboarding@resend.dev",
+                to: "contact@henga.dev",
+                replyTo: email,
+                subject: `Portfolio contact — ${name}`,
+                text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+            });
 
-        if (error) {
-            console.error("Resend error:", error);
+            if (error) {
+                console.error("Resend error:", error);
+                return fail(500, { error: "send_failed" as const });
+            }
+        } catch (err) {
+            console.error("Resend error:", err);
             return fail(500, { error: "send_failed" as const });
         }
 
