@@ -39,6 +39,17 @@ describe("contact action", () => {
         expect(email.replyTo).toEqual({ email: "ada@example.com", name: "Ada Lovelace" });
     });
 
+    it("escapes visitor input in the notification email's HTML", async () => {
+        const result = await actions.default(
+            makeEvent({ ...valid, message: "<script>alert(1)</script>" }) as any,
+        );
+
+        expect(result).toEqual({ success: true });
+        const [, email] = sendBrevoEmail.mock.calls[0];
+        expect(email.htmlContent).toContain("&lt;script&gt;");
+        expect(email.htmlContent).not.toContain("<script>");
+    });
+
     it("discards a filled honeypot silently, sending nothing", async () => {
         const result = await actions.default(makeEvent({ ...valid, website: "http://spam.example" }) as any);
 

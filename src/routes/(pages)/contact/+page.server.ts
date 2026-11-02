@@ -3,6 +3,16 @@ import { env } from "$env/dynamic/private";
 import { sendBrevoEmail } from "$lib/server/brevo";
 import type { Actions } from "./$types";
 
+/** Minimal HTML escape for visitor input embedded in the notification email. */
+function escapeHtml(value: string): string {
+    return value
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+}
+
 export const actions: Actions = {
     default: async ({ request }) => {
         const data = await request.formData();
@@ -32,7 +42,7 @@ export const actions: Actions = {
                 replyTo: { email, name },
                 subject: `Portfolio contact — ${name}`,
                 textContent: `Name: ${name}\nEmail: ${email}\n\n${message}`,
-                htmlContent: `<p>Name: ${name}</p><p>Email: ${email}</p><p>${message}</p>`,
+                htmlContent: `<p>Name: ${escapeHtml(name)}</p><p>Email: ${escapeHtml(email)}</p><p style="white-space: pre-wrap;">${escapeHtml(message)}</p>`,
             });
         } catch (err) {
             console.error("Brevo error:", err);
