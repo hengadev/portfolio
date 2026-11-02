@@ -111,7 +111,7 @@
     "success_label": "Message sent",
     "success_title": "Got it.",
     "success_body": "Thanks for reaching out. I'll get back to you shortly.",
-    "error_body": "Something went wrong — your message couldn't be sent. Try again or reach out directly.",
+    "error_body": "Something went wrong — your message couldn't be sent. Try again or reach out directly at contact@henga.dev.",
     "aside_before": "Prefer to skip the form? Email me directly at",
     "aside_after": "— it lands in the same inbox."
   },
@@ -234,7 +234,7 @@
     "s2_title": "Purpose",
     "s2_body": "This data is used solely to reply to your message. It is sent by email and is not stored in any database.",
     "s3_title": "Data processor",
-    "s3_body": "Emails are sent via Resend (Resend Inc., 2261 Market Street #4008, San Francisco, CA 94114, USA), acting as a data processor under GDPR.",
+    "s3_body": "Emails are transmitted via Brevo (Sendinblue SAS dba Brevo, 7 rue de la Verrerie, 75004 Paris, France) and stored in the Zoho Mail inbox (Zoho Corporation, 4141 Hacienda Drive, Pleasanton, CA 94588, USA), both acting as data processors under GDPR.",
     "s4_title": "Cookies and trackers",
     "s4_body": "This site uses no cookies, analytics tools, or third-party trackers.",
     "s5_title": "Your rights",
