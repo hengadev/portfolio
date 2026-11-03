@@ -45,6 +45,11 @@
                         <p class="form-error">{$_("contact.error_body")}</p>
                     {/if}
 
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="website">Website</label>
+                        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+                    </div>
+
                     <div class="fields">
                         <div class="field">
                             <label for="name">{$_("contact.name")}</label>
@@ -166,6 +171,15 @@
     form {
         display: grid;
         gap: 1.5rem;
+    }
+
+    .hp-field {
+        position: absolute;
+        left: -9999px;
+        top: -9999px;
+        height: 0;
+        width: 0;
+        overflow: hidden;
     }
 
     .fields {

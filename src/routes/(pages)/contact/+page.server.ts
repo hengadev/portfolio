@@ -1,7 +1,17 @@
 import { fail } from "@sveltejs/kit";
-import { Resend } from "resend";
 import { env } from "$env/dynamic/private";
+import { sendBrevoEmail } from "$lib/server/brevo";
 import type { Actions } from "./$types";
+
+/** Minimal HTML escape for visitor input embedded in the notification email. */
+function escapeHtml(value: string): string {
+    return value
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+}
 
 export const actions: Actions = {
     default: async ({ request }) => {
@@ -9,6 +19,13 @@ export const actions: Actions = {
         const name = data.get("name")?.toString().trim() ?? "";
         const email = data.get("email")?.toString().trim() ?? "";
         const message = data.get("message")?.toString().trim() ?? "";
+        const website = data.get("website")?.toString().trim() ?? "";
+
+        if (website) {
+            // Honeypot: a bot filled the hidden field. Discard silently —
+            // the response is indistinguishable from a successful send.
+            return { success: true as const };
+        }
 
         if (!name || !email || !message) {
             return fail(400, { error: "missing_fields" as const });
@@ -19,22 +36,16 @@ export const actions: Actions = {
         }
 
         try {
-            const resend = new Resend(env.RESEND_API_KEY);
-
-            const { error } = await resend.emails.send({
-                from: env.RESEND_FROM_EMAIL ?? "onboarding@resend.dev",
-                to: "contact@henga.dev",
-                replyTo: email,
+            await sendBrevoEmail(env.BREVO_API_KEY ?? "", {
+                sender: { email: "contact@henga.dev" },
+                to: [{ email: "contact@henga.dev" }],
+                replyTo: { email, name },
                 subject: `Portfolio contact — ${name}`,
-                text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+                textContent: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+                htmlContent: `<p>Name: ${escapeHtml(name)}</p><p>Email: ${escapeHtml(email)}</p><p style="white-space: pre-wrap;">${escapeHtml(message)}</p>`,
             });
-
-            if (error) {
-                console.error("Resend error:", error);
-                return fail(500, { error: "send_failed" as const });
-            }
         } catch (err) {
-            console.error("Resend error:", err);
+            console.error("Brevo error:", err);
             return fail(500, { error: "send_failed" as const });
         }
 

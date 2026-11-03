@@ -111,7 +111,7 @@
     "success_label": "Message envoyé",
     "success_title": "Reçu.",
     "success_body": "Merci de m'avoir contacté. Je vous répondrai prochainement.",
-    "error_body": "Une erreur est survenue — votre message n'a pas pu être envoyé. Réessayez ou contactez-moi directement.",
+    "error_body": "Une erreur est survenue — votre message n'a pas pu être envoyé. Réessayez ou contactez-moi directement à contact@henga.dev.",
     "aside_before": "Vous préférez éviter le formulaire ? Écrivez-moi directement à",
     "aside_after": "— cela arrive au même endroit."
   },
@@ -234,7 +234,7 @@
     "s2_title": "Finalité du traitement",
     "s2_body": "Ces données sont utilisées uniquement pour vous répondre. Elles sont transmises par email et ne sont pas stockées dans une base de données.",
     "s3_title": "Sous-traitant",
-    "s3_body": "L'envoi d'emails est assuré par Resend (Resend Inc., 2261 Market Street #4008, San Francisco, CA 94114, États-Unis), qui agit en qualité de sous-traitant au sens du RGPD.",
+    "s3_body": "Les emails sont transmis via Brevo (Sendinblue SAS dba Brevo, 7 rue de la Verrerie, 75004 Paris, France) puis stockés dans la boîte Zoho Mail (Zoho Corporation, 4141 Hacienda Drive, Pleasanton, CA 94588, États-Unis), agissant toutes deux en qualité de sous-traitants au sens du RGPD.",
     "s4_title": "Cookies et traceurs",
     "s4_body": "Ce site n'utilise aucun cookie, aucun outil d'analyse d'audience ni aucun traceur tiers.",
     "s5_title": "Vos droits",
