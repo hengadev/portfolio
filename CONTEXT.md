@@ -34,6 +34,12 @@ The project-specific Svelte component (e.g., `LeviosaBlock.svelte`) that owns al
 **ProjectDetail**
 The shared layout component that renders the sticky header, sidebar, and two-column body. It is project-agnostic — it receives content via a slot and routing props via typed props.
 
+### Client work
+
+**Lead**
+An incoming request from a potential client, sent through the `/contact` form. The portfolio only collects it and hands it to the **Missions** app (separate repo, `hengadev/missions`), which owns Leads, Missions and the Client portal; see that repo's `CONTEXT.md`.
+_Avoid_: Prospect, enquiry.
+
 ---
 
 ## Credential ownership
@@ -50,3 +56,4 @@ If credentials change in the homelab `.env`, the corresponding Block component m
 - A **Block component** owns the **Demo Roles** for its project
 - **ProjectDetail** is unaware of **Demo Roles** — it only receives a scroll anchor ID
 - **Mock mode** is the runtime condition under which **Demo Roles** are valid credentials
+- A completed **Mission** (Missions app) may be showcased as a **Project**
