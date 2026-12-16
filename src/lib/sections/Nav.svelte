@@ -9,6 +9,7 @@
         Menu,
         X,
     } from "lucide-svelte";
+    import { resumePath } from "$lib/constants/resume";
     import { socials } from "$lib/constants/socials";
     import { theme, toggleTheme } from "$lib/theme/store";
     import { browser } from "$app/environment";
@@ -65,7 +66,7 @@
         <div class="nav-right">
             <div class="desktop-actions">
                 <a
-                    href={$locale === "fr" ? "/Henry_Gary_Resume_FR.pdf" : "/Henry_Gary_Resume.pdf"}
+                    href={resumePath($locale)}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Open resume in new tab"
@@ -176,7 +177,7 @@
                     </a>
                 {/each}
                 <a
-                    href={$locale === "fr" ? "/Henry_Gary_Resume_FR.pdf" : "/Henry_Gary_Resume.pdf"}
+                    href={resumePath($locale)}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Open resume in new tab"

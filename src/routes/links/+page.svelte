@@ -2,6 +2,7 @@
     import { _, locale } from "svelte-i18n";
     import { FileDown, ArrowUpRight, MessageCircle, Sun, Moon, Github, Linkedin, Twitter, Instagram, UserPlus, Share2, Check } from "lucide-svelte";
     import { reveal } from "$lib/actions/reveal";
+    import { resumePath } from "$lib/constants/resume";
     import { theme, toggleTheme } from "$lib/theme/store";
     import { toggleLocale } from "$lib/i18n/toggle";
 
@@ -12,11 +13,7 @@
         { icon: Instagram, href: "https://www.instagram.com/itshenga/", label: "Instagram" },
     ];
 
-    let resumeHref = $derived(
-        $locale === "fr"
-            ? "https://henga.dev/Henry_Gary_Resume_FR.pdf"
-            : "https://henga.dev/Henry_Gary_Resume.pdf"
-    );
+    let resumeHref = $derived(`https://henga.dev${resumePath($locale)}`);
 
     const vcard = [
         "BEGIN:VCARD",
